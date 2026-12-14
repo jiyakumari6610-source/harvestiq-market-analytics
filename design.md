@@ -8,7 +8,7 @@
 - Streamlit for the dashboard
 ## Data Flow
 
-- Input files — 12 monthly sales files, official seasonal MSP notifications, and daily Khanna market prices.
+- Input files — 12 monthly transaction files, official seasonal MSP notifications, and daily Khanna market prices.
 - Cleaning steps — Standardise dates, crop names, and quantity units. Record corrections and set aside duplicate or test rows with a reason.
 - Output tables — Cleaned sales transactions, seasonal MSP, daily Khanna market prices, and a list of data quality issues.
 
@@ -18,7 +18,7 @@
 - Khanna Market Prices — Stores daily market prices by date, commodity, and variety.
 - Data Quality Issues — Records the source file, row number, issue found, and action taken.
 
-We will confirm the exact columns after reviewing the first monthly file.
+The proposed columns are based on the December 2025 sample. We will check the remaining monthly files for differences.
 
 ## Measures
 
