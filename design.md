@@ -1,5 +1,11 @@
 # HarvestIQ Phase 1 Design Document
+## Tech Stack
 
+- Python 3.11+ for the data pipeline
+- Polars for loading and cleaning transaction data
+- Pandera for validation checks
+- DuckDB for analytical SQL queries
+- Streamlit for the dashboard
 ## Data Flow
 
 - Input files — 12 monthly sales files, official seasonal MSP notifications, and daily Khanna market prices.
@@ -17,7 +23,7 @@ We will confirm the exact columns after reviewing the first monthly file.
 ## Measures
 
 - Sales Amount — Multiply the quantity sold by the selling price per unit. Use matching units.
-- Agency Commission — Multiply the agency sales amount by 2.5%.
+- Agency Commission — Preserve `COMMISSION` as the amount recorded in the source file. For eligible government agency sales, calculate expected commission as 2.5% of the agency sales amount. Compare the recorded and expected amounts when both are available. Flag missing or mismatched values for review and retain the original value.
 - Price Difference — Subtract the reference price from the actual selling price, using the same unit for both.
   - Common paddy and wheat sold to government agencies — Use the official seasonal MSP.
   - Basmati — Use the Khanna market price for the matching variety on the sale date.
@@ -27,7 +33,7 @@ We will confirm the exact columns after reviewing the first monthly file.
 
 - Required fields — Flag missing or invalid sale dates, crop names, quantities, and selling prices.
 - Duplicates and test records — Set them aside and record the reason for each row.
-- Quantity units — Convert quantities to a common unit before calculating sales or comparing prices.
+- Quantity units — Use quintals (Qtl) as the standard quantity unit. One quintal equals 100 kg. Convert records marked `Bags` only after the client confirms the weight per bag. Express rates in rupees per quintal for price comparisons.
 - Agency moisture — Flag common paddy above 17% and wheat above 12%. Record missing moisture separately.
 - Reference prices — Flag sales with no matching seasonal MSP or daily Khanna market price. Leave the price difference blank until a match is available.
 - Row counts — Account for every source row as loaded, loaded with a recorded correction, or set aside with a reason.
