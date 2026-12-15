@@ -27,25 +27,31 @@ The proposed columns are based on the December 2025 sample. We will check the re
 - Price Difference — Subtract the reference price from the actual selling price, using the same unit for both.
   - Common paddy and wheat sold to government agencies — Use the official seasonal MSP.
   - Basmati — Use the Khanna market price for the matching variety on the sale date.
-- Earnings and Payment Delay — Confirm which expenses to include in earnings and which dates to use for payment delay.
+- Earnings comparison — Compare commission earned by sales channel. Exclude expenses from this comparison as a working assumption. Label recorded and estimated commission separately. Preserve missing recorded commission as unknown. Estimate agency commission only for eligible sales.
+- Payment delay — Count calendar days from the sale date to `PAY_DATE` when both dates are valid. A blank `PAY_DATE` means the payment date is unavailable in the file. Leave the delay blank and flag `lifting delay` remarks separately.
 
 ## Checks
 
 - Required fields — Flag missing or invalid sale dates, crop names, quantities, and selling prices.
-- Duplicates and test records — Set them aside and record the reason for each row.
-- Quantity units — Use quintals (Qtl) as the standard quantity unit. One quintal equals 100 kg. Convert records marked `Bags` only after the client confirms the weight per bag. Express rates in rupees per quintal for price comparisons.
+- Duplicates and test records — Retain one copy of each exact duplicate and set aside extra copies and confirmed test records with a reason. Keep rows with a repeated `TXN_NO` but differing fields and flag them for review.
+- Sale classification — Map `Agency` to government agency and `Private sale` to private. Flag generic `Sale` rows as unclassified when the channel cannot be established. Keep them in the transaction table and outside channel-specific totals.
+- Quantity units — Use quintals (Qtl) as the standard quantity unit. One quintal equals 100 kg. Use 50 kg per bag for wheat and provisionally for other crops, as recorded in the decision log. Divide the number of bags by two to convert to quintals. Express rates in rupees per quintal for price comparisons.
 - Agency moisture — Flag common paddy above 17% and wheat above 12%. Record missing moisture separately.
 - Reference prices — Flag sales with no matching seasonal MSP or daily Khanna market price. Leave the price difference blank until a match is available.
 - Row counts — Account for every source row as loaded, loaded with a recorded correction, or set aside with a reason.
 
 ### Observations from the December 2025 sample
 
-- Quantity units — The file contains `Qtl` and `Bags`. Confirm the weight per bag before converting bag quantities to quintals.
+- Quantity units — The file contains `Qtl` and `Bags`. Apply the bag weights documented in the decision log.
 - Repeated transaction numbers — Some `TXN_NO` values repeat. Review the matching rows before deciding whether they are duplicates.
 - Missing values — Some rows have blank `PAY_DATE` or `MOISTURE` values. Record missing values and check when each field is required.
 
-## Open Questions
+## Decision Log
 
-- Bag weight — How many kilograms are in one bag? Does the weight vary by crop or variety?
-- Earnings comparison — Should we compare commission income or net earnings after expenses? If we use net earnings, which expenses should we include?
-- Payment delay — Which date starts the payment-delay calculation, and what does a blank `PAY_DATE` mean?
+Basis for the decisions below is the client reply dated 15 December 2026 and the December 2025 sample review. The design is pending client approval.
+
+- **Bag weight (confirmed for wheat, provisional for other crops).** Wheat bags weigh 50 kg. Use 50 kg per bag for other crops as a client-directed assumption until crop-specific weights are available.
+- **Commission (comparison confirmed, expenses provisional).** Compare commission earned and assume no expense deductions in this measure. December agency and private sale rows have blank recorded commission. Preserve those blanks and report any agency amount calculated using the 2.5% rule separately as an estimate. Keep private commission unknown when the source amount is missing.
+- **Payment delays (client-directed working rule).** Start at the sale date and flag lifting delays separately. A blank payment date only establishes that the date is missing from the file.
+- **Sale classification (sample-based decision).** The `G` party-code prefix appears in both explicit agency sales and private sales. The two rows labelled `Sale` therefore remain unclassified based on the available evidence. Recheck classification when reviewing the remaining files.
+- **Duplicate handling (sample-based decision).** Two repeated-number pairs contain identical rows. Retain one row per pair. A third pair has differing fields, so retain both rows and flag the repeated number for review. Keep the reason and source row reference in the validation log.
