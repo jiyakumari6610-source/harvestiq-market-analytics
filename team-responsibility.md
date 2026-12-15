@@ -12,7 +12,7 @@
 | 1 | Data Loading | Srinivas Gudupu | Python environment, DuckDB setup, loading 12 monthly files, data cleaning and standardisation. |
 | 2 | Data Validation | Harshith S | Missing value checks, duplicate detection, schema validation and data quality checks. |
 | 3 | Market Data Analysis | Dharshan J V | Khanna market prices, Government MSP data collection and price trend analysis. |
-| 4 | Dashboard Development | Jiya Kumari | Power BI dashboard, KPIs, charts and market visualisation. |
+| 4 | Dashboard Development | Jiya Kumari | Streamlit dashboard, KPIs, charts and market visualisation. |
 
 ## Shared Responsibilities
 - Coordinate across all workstreams.
