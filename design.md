@@ -6,6 +6,15 @@
 - Pandera for validation checks
 - DuckDB for analytical SQL queries
 - Streamlit for the dashboard
+## Architecture
+
+1. Ingest the monthly transaction exports with Python and Polars. Parse dates and amounts, map categories, standardise quantities, and validate the records with Pandera.
+2. Write validated data to Parquet. Build the transaction, reference and data-quality tables with documented DuckDB SQL.
+3. Use the DuckDB tables to calculate business measures and power Streamlit filters, charts and tables.
+4. Plan schema validation, SQL tests and business-rule tests. Use GitHub Actions to run the tests and Docker to reproduce the pipeline and dashboard on a test server.
+
+Implementation beyond the first data sample is paused pending written client approval.
+
 ## Data Flow
 
 - Input files — 12 monthly transaction files, official seasonal MSP notifications, and daily Khanna market prices.
@@ -19,6 +28,11 @@
 - Data Quality Issues — Records the source file, row number, issue found, and action taken.
 
 The proposed columns are based on the December 2025 sample. We will check the remaining monthly files for differences.
+
+## Public Data Sources
+
+- Seasonal minimum support prices (MSP) — Use official Government of India MSP notifications for the applicable marketing season, crop and grade. Record the notification link, season and download date.
+- Daily Khanna market prices — Use the daily price and arrivals data from [Agmarknet](https://agmarknet.gov.in/) or the corresponding variety-wise dataset on [data.gov.in](https://www.data.gov.in/). Filter by market, date, commodity and variety. Record the source link, download date, coverage and missing dates. Preserve source extracts as received.
 
 ## Measures
 
@@ -40,11 +54,24 @@ The proposed columns are based on the December 2025 sample. We will check the re
 - Reference prices — Flag sales with no matching seasonal MSP or daily Khanna market price. Leave the price difference blank until a match is available.
 - Row counts — Account for every source row as loaded, loaded with a recorded correction, or set aside with a reason.
 
+## Row Accounting
+
+- Identify each input row by source file and original row number. Assign one outcome: loaded unchanged, loaded with a correction, or set aside. Record the correction or reason in the validation log.
+- Reconcile each monthly file and the overall totals. The source row count must equal the sum of those three outcomes. Flag any mismatch before publishing the affected totals.
+- Reconcile reference joins as well. A matched reference must contribute at most one row per transaction. Report ambiguous or missing matches separately.
+
 ### Observations from the December 2025 sample
 
 - Quantity units — The file contains `Qtl` and `Bags`. Apply the bag weights documented in the decision log.
 - Repeated transaction numbers — Some `TXN_NO` values repeat. Review the matching rows before deciding whether they are duplicates.
 - Missing values — Some rows have blank `PAY_DATE` or `MOISTURE` values. Record missing values and check when each field is required.
+
+## Risks and Mitigations
+
+- Missing or ambiguous reference prices — Flag the transaction and leave the price difference blank until the applicable reference is available. Report coverage alongside comparisons.
+- Unclear sale type or conflicting transaction number — Retain the records for review and keep unclassified sales outside channel-specific totals. Retain one copy of an exact duplicate and log the extra rows.
+- Provisional bag weight — Document the 50 kg assumption for crops other than wheat. Recalculate affected quantities if a crop-specific weight is confirmed.
+- Missing payment or commission records — Keep missing values visible. Label any eligible agency commission estimate separately from recorded commission.
 
 ## Decision Log
 
