@@ -13,7 +13,7 @@
 3. Use the DuckDB tables to calculate business measures and power Streamlit filters, charts and tables.
 4. Plan schema validation, SQL tests and business-rule tests. Use GitHub Actions to run the tests and Docker to reproduce the pipeline and dashboard on a test server.
 
-Implementation beyond the first data sample is paused pending written client approval.
+The client approved the design for the first data slice. Work on the remaining data stays paused until the client confirms in writing that the team can proceed.
 
 ## Data Flow
 
@@ -84,7 +84,9 @@ If a wheat record is confirmed to belong to Rabi 2025–26, the [official announ
 
 ## Decision Log
 
-The decisions below reflect the client replies dated 15 and 18 December 2026 and the December 2025 sample review. The design is pending client approval.
+The decisions below reflect the client replies dated 15 and 18 December 2026 and the December 2025 sample review. 
+
+**Client approval — 18 December 2026, 2:48 PM IST.** Ankit Bansal approved the HarvestIQ design for the first data slice. Record any new assumption in this decision log and notify Ankit before changing an MSP figure or rule.
 
 ### Confirmed Rules Applied Across Tables and Calculations
 
