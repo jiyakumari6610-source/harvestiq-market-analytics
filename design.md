@@ -58,7 +58,7 @@ If a wheat record is confirmed to belong to Rabi 2025–26, the [official announ
 - Duplicates and test records — Retain one copy of each exact duplicate and set aside extra copies and confirmed test records with a reason. Keep rows with a repeated `TXN_NO` but differing fields and flag them for review.
 - Sale classification — Map `Agency` to government agency and `Private sale` to private. Flag generic `Sale` rows as unclassified when the channel cannot be established. Keep them in the transaction table and outside channel-specific totals.
 - Wheat varieties — Group HD-3086 and PBW-826 as Common wheat and retain the source variety.
-- Quantity units — Use quintals (Qtl) as the standard quantity unit. One quintal equals 100 kg. Use 50 kg per bag for wheat and provisionally for other crops, as recorded in the decision log. Divide the number of bags by two to convert to quintals. Express rates in rupees per quintal for price comparisons.
+- Quantity units — Use quintals (Qtl) as the standard quantity unit. One quintal equals 100 kg. For wheat, use the confirmed weight of 50 kg per bag (0.5 Qtl per bag) in the cleaned Transactions table and all downstream calculations. Apply the separate non-wheat bag assumption documented in the decision log only to other crops. Express rates in rupees per quintal for price comparisons.
 - Agency moisture — Flag common paddy above 17% and wheat above 12%. Record missing moisture separately.
 - Reference prices — Flag sales with no matching seasonal MSP or daily Khanna market price. Leave the price difference blank until a match is available.
 - Row counts — Account for every source row as loaded, loaded with a recorded correction, or set aside with a reason.
@@ -79,16 +79,25 @@ If a wheat record is confirmed to belong to Rabi 2025–26, the [official announ
 
 - Missing or ambiguous reference prices — Flag the transaction and leave the price difference blank until the applicable reference is available. Report coverage alongside comparisons.
 - Unclear sale type or conflicting transaction number — Retain the records for review and keep unclassified sales outside channel-specific totals. Retain one copy of an exact duplicate and log the extra rows.
-- Provisional bag weight — Document the 50 kg assumption for crops other than wheat. Recalculate affected quantities if a crop-specific weight is confirmed.
+- Non-wheat bag weights — Document the 50 kg assumption for crops other than wheat. Recalculate affected quantities if a crop-specific weight is confirmed.
 - Missing payment or commission records — Keep missing values visible. Label any eligible agency commission estimate separately from recorded commission.
 
 ## Decision Log
 
 The decisions below reflect the client replies dated 15 and 18 December 2026 and the December 2025 sample review. The design is pending client approval.
 
-- **Wheat bag weight and variety grouping (confirmed).** Use 50 kg per wheat bag. Group HD-3086 and PBW-826 as Common wheat.
+### Confirmed Rules Applied Across Tables and Calculations
+
+- **Wheat bag weight.** Apply the confirmed 50 kg per bag (0.5 Qtl per bag) when building the cleaned Transactions table. Use the converted quantity in validation, quantity totals, sales calculations, and price and MSP comparisons that require standard units.
+- **Common wheat grouping.** Map HD-3086 and PBW-826 to Common wheat in the Transactions table and retain the original variety. Use the common group for wheat MSP matching, wheat validation, and grouped reporting.
+- **Agency commission.** For an eligible agency sale with commission marked “Yes”, calculate expected commission as the eligible sale amount × 2.5%. Use this same rule in the expected-commission measure, validation checks, and summaries. Preserve recorded `COMMISSION` separately.
+- **Lifting delays.** Store the `lifting delay` flag with the transaction. Use the sale date as the start for the day count in calculations and reports. Compute `PAY_DATE − sale date` in calendar days when both dates are valid, and retain the flag with an unknown day count when the payment date is missing.
+
+### Remaining Assumptions and Data-Handling Decisions
 - **Other crop bag weights (working assumption).** Use 50 kg per bag for other crops as directed on 15 December, pending crop-specific weights.
 - **Commission (comparison confirmed, expenses provisional).** Compare commission earned and assume no expense deductions in this measure. December agency and private sale rows have blank recorded commission. Preserve those blanks and report any agency amount calculated using the 2.5% rule separately as an estimate. Keep private commission unknown when the source amount is missing.
-- **Payment delays (client-directed working rule).** Flag lifting-delay rows as `lifting delay` and use the sale date as the start date because the files lack an agency payment due date. If `PAY_DATE` is blank, the elapsed-day measure is unknown.
+- **MSP season and grade.** Apply a rate only when the marketing season and applicable grade can be established. Flag unresolved matches and exclude them from the MSP difference measure until resolved. The Rabi 2025–26 wheat reference is conditional and is outside the active rate table pending verification of its original memorandum.
+- **Public market price matching.** Match the exact market, sale date, commodity and variety. Flag missing or ambiguous matches and leave price differences unknown. Record source coverage and gaps.
+- **Missing values.** Leave missing `PAY_DATE` and missing recorded commission as unknown. Keep the lifting flag independent of the day count and report estimated eligible agency commission separately.
 - **Sale classification (sample-based decision).** The `G` party-code prefix appears in both explicit agency sales and private sales. The two rows labelled `Sale` therefore remain unclassified based on the available evidence. Recheck classification when reviewing the remaining files.
 - **Duplicate handling (sample-based decision).** Two repeated-number pairs contain identical rows. Retain one row per pair. A third pair has differing fields, so retain both rows and flag the repeated number for review. Keep the reason and source row reference in the validation log.
