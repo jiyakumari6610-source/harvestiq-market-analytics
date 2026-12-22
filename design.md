@@ -88,6 +88,18 @@ The decisions below reflect the client replies dated 15 and 18 December 2026 and
 
 **Client approval — 18 December 2026, 2:48 PM IST.** Ankit Bansal approved the HarvestIQ design for the first data slice. Record any new assumption in this decision log and notify Ankit before changing an MSP figure or rule.
 
+### Week 2 Validation Scope — 20 December 2026
+
+Ankit confirmed that quantity conversion and farmer identifier checks are approved for the December 2025 sample only. The December checks are documented in [PR #3](https://github.com/jiyakumari6610-source/harvestiq-market-analytics/pull/3). Written approval is required before applying either check to the other 11 monthly files.
+
+Whether either check needs a change for the remaining months is still unverified. The list of differences for those months is pending. After written approval, record each observed difference by month, including any new units or conversion rules and any changes in farmer code formats, missing fields or privacy handling. Record whether each difference requires a rule change.
+
+### January Release Change Requests — 21 December 2026
+
+- **Ankit — daily farmer sheet.** Proposed first version is a staff-generated printable sheet for one lot, showing the farmer code, the relevant MSP, the dated Khanna basmati price and the lot's moisture result. Show an adjusted quantity or value only if the adjustment rule is confirmed. Display the market price date and clearly flag missing or stale market data.
+- **Ramesh — commission-only view.** Proposed resolution is a commission-only main view for the shop, with required benchmark calculations retained and a separate staff-generated sheet if both partners confirm. Keep the agreed release scope until the partners confirm the proposed change.
+- **Estimated effort and trade-off.** Allow 3–4 person-days for the printable layout, source and rule checks, and validation. This estimate assumes the approved data and a confirmed moisture rule are available. If the sheet is prioritized, propose deferring automated distribution and any additional historical trend charts. Core validation and agreed reporting remain in scope.
+
 ### Confirmed Rules Applied Across Tables and Calculations
 
 - **Wheat bag weight.** Apply the confirmed 50 kg per bag (0.5 Qtl per bag) when building the cleaned Transactions table. Use the converted quantity in validation, quantity totals, sales calculations, and price and MSP comparisons that require standard units.
