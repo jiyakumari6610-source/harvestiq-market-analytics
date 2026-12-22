@@ -94,11 +94,16 @@ Ankit confirmed that quantity conversion and farmer identifier checks are approv
 
 Whether either check needs a change for the remaining months is still unverified. The list of differences for those months is pending. After written approval, record each observed difference by month, including any new units or conversion rules and any changes in farmer code formats, missing fields or privacy handling. Record whether each difference requires a rule change.
 
-### January Release Change Requests — 21 December 2026
+### January Release Change Requests — 21–22 December 2026
 
-- **Ankit — daily farmer sheet.** Proposed first version is a staff-generated printable sheet for one lot, showing the farmer code, the relevant MSP, the dated Khanna basmati price and the lot's moisture result. Show an adjusted quantity or value only if the adjustment rule is confirmed. Display the market price date and clearly flag missing or stale market data.
-- **Ramesh — commission-only view.** Proposed resolution is a commission-only main view for the shop, with required benchmark calculations retained and a separate staff-generated sheet if both partners confirm. Keep the agreed release scope until the partners confirm the proposed change.
-- **Estimated effort and trade-off.** Allow 3–4 person-days for the printable layout, source and rule checks, and validation. This estimate assumes the approved data and a confirmed moisture rule are available. If the sheet is prioritized, propose deferring automated distribution and any additional historical trend charts. Core validation and agreed reporting remain in scope.
+**Status:** Proposed, pending written client approval. Implement this change after approval.
+
+- **Ankit — daily farmer sheet.** Add one staff-generated printout per lot and retain the existing commission-only shop view. The same printout includes the farmer code, original lot quantity, measured moisture, applicable MSP, and the dated Khanna basmati price. Flag missing same-day prices and label any earlier quote with its date.
+- **Ramesh — commission-only view.** Keep the main shop view focused on commission and retain the benchmark calculations for staff checks. Include the reference prices on the daily farmer printout described above.
+- **Moisture adjustment and rounding.** For an above-limit lot, the indicative quantity in Qtl equals original quantity × (100 − measured moisture %) ÷ (100 − applicable moisture limit %). Round the final result half up to two decimal places in Qtl. Keep the original quantity for lots at or below the limit. Apply the existing agency limits of 17% for paddy and 12% for wheat.
+- **Worked example.** An agency wheat lot of 10.00 Qtl at 14% moisture against a 12% limit has an indicative quantity of 10.00 × 86 ÷ 88 = 9.77 Qtl after rounding.
+- **Manual review.** Route above-limit lots and lots without a defined limit to manual review. For an above-limit lot, staff see the original quantity, measured moisture, applicable limit, and indicative quantity labelled “For review only”. The farmer printout shows the original quantity, review status, and final payable quantity marked “Pending staff review”. Where the applicable limit is unknown, the indicative quantity is unavailable.
+- **Estimated effort and January trade-off.** Allow 3–4 person-days for the printable layout, source and rule checks, and validation. This assumes approved data and a confirmed moisture rule. Propose deferring the planned Streamlit dashboard charts to the next release. Keep the commission table, filters, and core validation in January scope.
 
 ### Confirmed Rules Applied Across Tables and Calculations
 
