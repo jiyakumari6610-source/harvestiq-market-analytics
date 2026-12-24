@@ -1,4 +1,7 @@
 # HarvestIQ Phase 1 Design Document
+
+**Standard quantity unit: quintal (Qtl).** The approved December 2025 CSV contains `Qtl` and `Bags`. Keep `Qtl` quantities unchanged. Convert one wheat bag to 0.5 Qtl using the confirmed 50 kg weight. For other crops in the sample, use the separate 50 kg assumption in the Decision Log. Flag unsupported units for review. The inventories for the remaining files are outside the approved sample.
+
 ## Tech Stack
 
 - Python 3.11+ for the data pipeline
